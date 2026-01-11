@@ -19,6 +19,10 @@ function xmlToJson(xml: string): string {
       const childObj = traverse(childNode)
       const nodeName = childNode.nodeName
 
+      if (nodeName === "#text") {
+        return ((obj["value"] = childObj as string), obj)
+      }
+
       if (childObj !== null) {
         if (obj[nodeName] == null) {
           obj[nodeName] = childObj
@@ -45,7 +49,7 @@ function xmlToJson(xml: string): string {
       // ELEMENT_NODE
       const element = node as Element
       if (element.attributes.length > 0) {
-        obj["@attributes"] = processAttributes(element)
+        Object.assign(obj, processAttributes(element))
       }
     }
 

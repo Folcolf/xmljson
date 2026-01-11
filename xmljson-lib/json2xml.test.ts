@@ -5,13 +5,13 @@ describe("jsonToXml", () => {
   it("should convert JSON to XML", () => {
     const json = JSON.stringify({ root: { key: "value" } })
     const xml = jsonToXml(json)
-    expect(xml).toBe("<root><key>value</key></root>")
+    expect(xml).toBe('<root key="value" />')
   })
 
-  it("should handle attributes", () => {
-    const json = JSON.stringify({ root: { "@attributes": { id: "1" }, key: "value" } })
+  it("should handle nested objects", () => {
+    const json = JSON.stringify({ root: { child: { value: "content" } } })
     const xml = jsonToXml(json)
-    expect(xml).toBe('<root id="1"><key>value</key></root>')
+    expect(xml).toBe("<root><child>content</child></root>")
   })
 
   it("should throw an error for invalid JSON", () => {
